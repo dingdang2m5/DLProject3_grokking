@@ -152,14 +152,17 @@ the baseline generalises; we then ablate $R\in\{20,30,40,55\}$.
 
 \subsection{Fourier progress measure}
 Let $E\in\mathbb{R}^{p\times d}$ be the embeddings of the $p$ number tokens. We take the discrete Fourier transform
-along the token axis, drop the constant component, and compute the energy share of each frequency
-$k=1,\dots,48$: $s_k=\sum_j|\hat E_{kj}|^2/\sum_{k'}\sum_j|\hat E_{k'j}|^2$. Our main measure is the
+along the token axis, drop the constant component, and compute the energy share of each frequency $k=1,\dots,48$:
+\begin{equation*}
+s_k=\frac{\sum_j|\hat E_{kj}|^2}{\sum_{k'}\sum_j|\hat E_{k'j}|^2}.
+\end{equation*}
+Our main measure is the
 \emph{top-5 share} (sum of the five largest $s_k$; $\approx 0.12$ at initialisation, $\to 1$ for a sparse Fourier embedding),
 together with the Gini coefficient of $s$. A generalising solution in the style of~\cite{nanda2023} uses only a
 few frequencies, so the measure should rise as that circuit forms.
 
 \subsection{Experiments, fairness and compute}
-\textbf{Exp.~1} sweeps \texttt{frac} $\in\{0.2,0.3,0.5,0.7\}$ $\times$ weight decay $\in\{0,0.1,1,3\}$ (48 runs).
+\textbf{Exp.~1} sweeps the training fraction over $\{0.2,0.3,0.5,0.7\}$ and weight decay over $\{0,0.1,1,3\}$ (48 runs).
 \textbf{Exp.~2} sweeps $d_\text{model}\in\{32,64,128,256\}$ (with $d_\text{MLP}=4d_\text{model}$) $\times$ $\{1,2\}$ layers (24 runs).
 The \textbf{extension} compares five methods (15 runs), ablates $R$ (12 runs) and repeats the methods at
 \texttt{frac} $\in\{0.2,0.5\}$ (30 runs). Every comparison uses the same three seeds, data split, model,
@@ -192,7 +195,7 @@ Fig.~\ref{fig:phase} confirms H1. With enough of both, increasing either shorten
 at \texttt{frac} $=0.3$, raising weight decay from 1 to 3 cuts $t_\text{grok}$ from $21.3$k to $4.7$k steps; at
 \texttt{frac} $=0.5$ it falls from 12.6k (wd 0.1) to 0.8k (wd 1) and 0.3k (wd 3); at \texttt{frac} $=0.7$ every
 setting with weight decay groks within 1.6k steps. The two factors substitute for each other: less data needs stronger
-regularisation (the grok/no-grok boundary is a diagonal in Fig.~\ref{fig:phase}a). Without weight decay only
+regularisation (the grok/no-grok boundary is a diagonal in Fig.~\ref{fig:phase}, top left). Without weight decay only
 \texttt{frac} $=0.7$ generalises (2/3 seeds); at \texttt{frac} $=0.5$ test accuracy stalls at $0.58$ on average.
 At \texttt{frac} $=0.2$ no setting groks, although every run fits the training set within 300 steps.
 Contrary to our expectation, weight decay 3 did not prevent fitting ($t_\text{fit}\le 300$ everywhere).
@@ -202,8 +205,8 @@ weight decay end at norms of 58--81 (Appendix Fig.~\ref{fig:failures}).
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.82\linewidth]{A_exp1_phase.png}
-\caption{Exp.~1, 3 seeds per cell. (a) fraction of seeds that grok; (b) mean $t_\text{grok}$ over grokked
-seeds (grey $\times$: none grokked); (c) mean $t_\text{fit}$; (d) final test accuracy.}
+\caption{Exp.~1, 3 seeds per cell. Top left: fraction of seeds that grok; top right: mean $t_\text{grok}$ over
+grokked seeds (grey $\times$: none grokked); bottom left: mean $t_\text{fit}$; bottom right: final test accuracy.}
 \label{fig:phase}
 \end{figure}
 
@@ -276,8 +279,8 @@ Norm proj.\ $R=30$ (ours) & 0 & 0/3 & -- & 0.892 & 0.832 & 30.0 & 0.94 \\
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{B_methods.png}
-\caption{Methods at the baseline setting. Left: test accuracy; middle: parameter norm; right: $t_\text{grok}$
-per seed (hollow: did not grok within 40k steps).}
+\caption{Methods at the baseline setting. \texttt{normproj} uses $R=30$. Left: test accuracy; middle: parameter norm;
+right: $t_\text{grok}$ per seed (hollow: did not grok within 40k steps).}
 \label{fig:methods}
 \end{figure}
 
@@ -432,19 +435,19 @@ SGD learns parities near the computational limit. NeurIPS, 2022.
 \appendix
 \normalsize
 \section{Additional figures}
-\begin{figure}[h]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.48\linewidth]{A_exp1_tgrok_vs_frac.png}
 \caption{Exp.~1: $t_\text{grok}$ vs.\ training fraction for each weight decay (grokked seeds only).}
 \end{figure}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{A_exp1_curves.png}
 \caption{Exp.~1: test-accuracy curves for every cell of the grid.}
 \end{figure}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=0.8\linewidth]{A_failures.png}
 \caption{Failure cases from Exp.~1: without weight decay the norm keeps growing; at \texttt{frac} $=0.2$ the norm stays
@@ -452,19 +455,20 @@ high or oscillates and the model never leaves the memorising solution.}
 \label{fig:failures}
 \end{figure}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{B_fourier_methods.png}
 \caption{Top-5 Fourier share over training for each method.}
 \end{figure}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{B_final_spectra.png}
-\caption{Final embedding spectrum of each method.}
+\caption{Final embedding spectrum (seed 0). With weight decay (AdamW) the energy concentrates on three
+frequencies ($k=29, 41, 48$); without weight decay it stays spread over all frequencies.}
 \end{figure}
 
-\begin{figure}[h]
+\begin{figure}[htbp]
 \centering
 \includegraphics[width=\linewidth]{B_failures_frac.png}
 \caption{Methods at \texttt{frac} $=0.2$ and $0.5$.}
