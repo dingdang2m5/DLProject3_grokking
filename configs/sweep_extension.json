@@ -1,0 +1,19 @@
+{
+  "name": "extension",
+  "base_config": "configs/baseline.json",
+  "base": {"stop_after_grok": 2000, "interventions": [{"name": "fourier_metrics"}]},
+  "grid": {
+    "method": [
+      {"name": "adamw", "weight_decay": 1.0},
+      {"name": "nowd", "weight_decay": 0.0},
+      {"name": "grokfast", "weight_decay": 1.0,
+       "interventions": [{"name": "fourier_metrics"}, {"name": "grokfast", "alpha": 0.98, "lamb": 2.0}]},
+      {"name": "normproj", "weight_decay": 0.0,
+       "interventions": [{"name": "fourier_metrics"}, {"name": "norm_projection", "target_norm": 30.0}]},
+      {"name": "wdsched", "weight_decay": 1.0,
+       "interventions": [{"name": "fourier_metrics"}, {"name": "wd_schedule", "milestones": [[0, 1.0], [1000, 3.0]]}]}
+    ]
+  },
+  "seeds": [0, 1, 2],
+  "out": "results/extension"
+}

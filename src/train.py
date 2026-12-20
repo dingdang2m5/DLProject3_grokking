@@ -15,6 +15,7 @@ Metric definitions (threshold = 0.99):
 from __future__ import annotations
 
 import json
+import os
 import time
 from pathlib import Path
 
@@ -35,6 +36,7 @@ DEFAULT_CONFIG = dict(
     warmup_steps=10, steps=20000,
     # bookkeeping
     seed=0, log_every=100, device="auto", threshold=0.99,
+    deterministic=False,  # CUDA only: bit-for-bit reproducible reruns (a bit slower)
     stop_after_grok=None,  # stop this many steps after val acc crosses threshold (None = never)
     interventions=[],
 )
@@ -94,6 +96,9 @@ def train(config: dict | None = None, verbose: bool = True) -> dict:
     if cfg["data_seed"] is None:
         cfg["data_seed"] = cfg["seed"]
     device = pick_device(cfg["device"])
+    if cfg["deterministic"]:
+        os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
+        torch.use_deterministic_algorithms(True, warn_only=True)
     torch.manual_seed(cfg["seed"])
 
     data = make_dataset(cfg["p"], cfg["op"], cfg["frac"], cfg["data_seed"])
@@ -107,6 +112,8 @@ def train(config: dict | None = None, verbose: bool = True) -> dict:
     opt = build_optimizer(model.parameters(), cfg)
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1.0, (s + 1) / max(1, cfg["warmup_steps"])))
     ivs = build_interventions(cfg["interventions"])
+    for iv in ivs:
+        iv.setup(model, opt)
 
     logs: dict[str, list] = {k: [] for k in
         ("step", "train_loss", "train_acc", "val_loss", "val_acc", "test_loss", "test_acc", "weight_norm")}

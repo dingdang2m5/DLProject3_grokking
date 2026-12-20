@@ -23,10 +23,15 @@ def group_runs(runs: list[dict], keys: list[str]) -> dict[tuple, list[dict]]:
 
 
 def stack_curve(runs: list[dict], key: str) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """Return (steps, mean, std) of a logged metric over runs, truncated to the shortest run."""
-    n = min(len(r["logs"][key]) for r in runs)
-    vals = np.array([r["logs"][key][:n] for r in runs], dtype=float)
-    return np.array(runs[0]["logs"]["step"][:n]), vals.mean(0), vals.std(0)
+    """Return (steps, mean, std) of a logged metric over runs.
+
+    Runs stopped early (``stop_after_grok``) are padded with their last value up to the longest
+    run, i.e. we assume the metric stays where it was after grokking."""
+    longest = max(runs, key=lambda r: len(r["logs"][key]))
+    n = len(longest["logs"][key])
+    vals = np.array([r["logs"][key] + [r["logs"][key][-1]] * (n - len(r["logs"][key])) for r in runs],
+                    dtype=float)
+    return np.array(longest["logs"]["step"]), vals.mean(0), vals.std(0)
 
 
 def summary_stats(runs: list[dict], key: str) -> tuple[float | None, float | None, int]:
@@ -47,3 +52,15 @@ def write_summary_csv(runs: list[dict], path: str | Path, config_keys: list[str]
             row = {k: r["config"][k] for k in config_keys + ["seed"]}
             row.update({k: r["summary"].get(k) for k in fields if k not in row})
             w.writerow(row)
+
+
+def print_table(groups: dict) -> None:
+    """One line per group: seeds that grokked, mean t_fit, mean ± std t_grok, final test accuracy."""
+    print(f"{'group':<24}{'grokked':>9}{'t_fit':>9}{'t_grok mean±std':>20}{'test acc':>10}")
+    for label, runs in groups.items():
+        fit, _, _ = summary_stats(runs, "t_fit")
+        m, s, k = summary_stats(runs, "t_grok")
+        acc = np.mean([r["summary"]["final_test_acc"] for r in runs])
+        grok = "-" if m is None else f"{m:,.0f} ± {s:,.0f}"
+        fit = "-" if fit is None else f"{fit:,.0f}"
+        print(f"{str(label):<24}{f'{k}/{len(runs)}':>9}{fit:>9}{grok:>20}{acc:>10.3f}")

@@ -1,0 +1,15 @@
+{
+  "name": "normproj",
+  "base_config": "configs/baseline.json",
+  "base": {"stop_after_grok": 2000, "weight_decay": 0.0},
+  "grid": {
+    "method": [
+      {"name": "norm20", "interventions": [{"name": "fourier_metrics"}, {"name": "norm_projection", "target_norm": 20.0}]},
+      {"name": "norm30", "interventions": [{"name": "fourier_metrics"}, {"name": "norm_projection", "target_norm": 30.0}]},
+      {"name": "norm40", "interventions": [{"name": "fourier_metrics"}, {"name": "norm_projection", "target_norm": 40.0}]},
+      {"name": "norm55", "interventions": [{"name": "fourier_metrics"}, {"name": "norm_projection", "target_norm": 55.0}]}
+    ]
+  },
+  "seeds": [0, 1, 2],
+  "out": "results/normproj"
+}

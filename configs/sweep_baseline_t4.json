@@ -1,0 +1,8 @@
+{
+  "name": "baseline_t4",
+  "base_config": "configs/baseline.json",
+  "base": {},
+  "grid": {"frac": [0.3]},
+  "seeds": [0, 1, 2],
+  "out": "results/baseline_t4"
+}
