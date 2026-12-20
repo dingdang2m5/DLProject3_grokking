@@ -1,0 +1,50 @@
+24 jobs in shard 1/2, 24 to run -> /content/drive/MyDrive/DLProject3_grokking/results/phase
+[1/24] frac0.2_weight_decay0.0_seed1
+    t_fit=200 t_grok=None test_acc=0.007 (476.2s)
+[2/24] frac0.2_weight_decay0.1_seed0
+    t_fit=200 t_grok=None test_acc=0.003 (476.5s)
+[3/24] frac0.2_weight_decay0.1_seed2
+    t_fit=200 t_grok=None test_acc=0.007 (477.2s)
+[4/24] frac0.2_weight_decay1.0_seed1
+    t_fit=200 t_grok=None test_acc=0.004 (475.9s)
+[5/24] frac0.2_weight_decay3.0_seed0
+    t_fit=200 t_grok=None test_acc=0.004 (477.3s)
+[6/24] frac0.2_weight_decay3.0_seed2
+    t_fit=300 t_grok=None test_acc=0.005 (476.5s)
+[7/24] frac0.3_weight_decay0.0_seed1
+    t_fit=200 t_grok=None test_acc=0.004 (709.0s)
+[8/24] frac0.3_weight_decay0.1_seed0
+    t_fit=200 t_grok=None test_acc=0.015 (711.5s)
+[9/24] frac0.3_weight_decay0.1_seed2
+    t_fit=200 t_grok=None test_acc=0.026 (712.0s)
+[10/24] frac0.3_weight_decay1.0_seed1
+    t_fit=200 t_grok=24300 test_acc=1.000 (467.8s)
+[11/24] frac0.3_weight_decay3.0_seed0
+    t_fit=300 t_grok=4300 test_acc=1.000 (112.2s)
+[12/24] frac0.3_weight_decay3.0_seed2
+    t_fit=300 t_grok=4600 test_acc=1.000 (117.5s)
+[13/24] frac0.5_weight_decay0.0_seed1
+    t_fit=200 t_grok=None test_acc=0.273 (1144.6s)
+[14/24] frac0.5_weight_decay0.1_seed0
+    t_fit=200 t_grok=16000 test_acc=0.994 (517.2s)
+[15/24] frac0.5_weight_decay0.1_seed2
+    t_fit=200 t_grok=3500 test_acc=1.000 (157.7s)
+[16/24] frac0.5_weight_decay1.0_seed1
+    t_fit=200 t_grok=1000 test_acc=1.000 (85.8s)
+[17/24] frac0.5_weight_decay3.0_seed0
+    t_fit=200 t_grok=300 test_acc=0.999 (65.8s)
+[18/24] frac0.5_weight_decay3.0_seed2
+    t_fit=200 t_grok=300 test_acc=1.000 (65.8s)
+[19/24] frac0.7_weight_decay0.0_seed1
+    t_fit=200 t_grok=5500 test_acc=0.987 (307.6s)
+[20/24] frac0.7_weight_decay0.1_seed0
+    t_fit=300 t_grok=1600 test_acc=0.999 (151.9s)
+[21/24] frac0.7_weight_decay0.1_seed2
+    t_fit=200 t_grok=1500 test_acc=0.996 (129.7s)
+[22/24] frac0.7_weight_decay1.0_seed1
+    t_fit=200 t_grok=500 test_acc=1.000 (98.5s)
+[23/24] frac0.7_weight_decay3.0_seed0
+    t_fit=300 t_grok=300 test_acc=0.997 (94.4s)
+[24/24] frac0.7_weight_decay3.0_seed2
+    t_fit=200 t_grok=200 test_acc=1.000 (86.6s)
+24 jobs in shard 1/2, 0 to run -> /content/drive/MyDrive/DLProject3_grokking/results/phase

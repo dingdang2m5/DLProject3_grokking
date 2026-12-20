@@ -1,0 +1,3 @@
+1 jobs in shard 1/2, 1 to run -> /content/drive/MyDrive/DLProject3_grokking/results/baseline_t4
+[1/1] frac0.3_seed1
+    t_fit=200 t_grok=27700 test_acc=1.000 (711.0s)

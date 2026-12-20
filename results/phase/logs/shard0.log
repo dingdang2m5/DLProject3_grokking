@@ -1,0 +1,51 @@
+24 jobs in shard 0/2, 24 to run -> /content/drive/MyDrive/DLProject3_grokking/results/phase
+[1/24] frac0.2_weight_decay0.0_seed0
+    t_fit=200 t_grok=None test_acc=0.003 (476.2s)
+[2/24] frac0.2_weight_decay0.0_seed2
+    t_fit=200 t_grok=None test_acc=0.008 (476.3s)
+[3/24] frac0.2_weight_decay0.1_seed1
+    t_fit=200 t_grok=None test_acc=0.007 (477.5s)
+[4/24] frac0.2_weight_decay1.0_seed0
+    t_fit=200 t_grok=None test_acc=0.005 (476.4s)
+[5/24] frac0.2_weight_decay1.0_seed2
+    t_fit=200 t_grok=None test_acc=0.008 (477.4s)
+[6/24] frac0.2_weight_decay3.0_seed1
+    t_fit=200 t_grok=None test_acc=0.003 (476.6s)
+[7/24] frac0.3_weight_decay0.0_seed0
+    t_fit=200 t_grok=None test_acc=0.009 (708.1s)
+[8/24] frac0.3_weight_decay0.0_seed2
+    t_fit=200 t_grok=None test_acc=0.020 (709.7s)
+[9/24] frac0.3_weight_decay0.1_seed1
+    t_fit=200 t_grok=None test_acc=0.002 (711.9s)
+[10/24] frac0.3_weight_decay1.0_seed0
+    t_fit=200 t_grok=24000 test_acc=1.000 (462.3s)
+[11/24] frac0.3_weight_decay1.0_seed2
+    t_fit=200 t_grok=15700 test_acc=1.000 (314.2s)
+[12/24] frac0.3_weight_decay3.0_seed1
+    t_fit=300 t_grok=5200 test_acc=1.000 (132.5s)
+[13/24] frac0.5_weight_decay0.0_seed0
+    t_fit=200 t_grok=None test_acc=0.513 (1144.3s)
+[14/24] frac0.5_weight_decay0.0_seed2
+    t_fit=200 t_grok=None test_acc=0.965 (1145.8s)
+[15/24] frac0.5_weight_decay0.1_seed1
+24 jobs in shard 0/2, 10 to run -> /content/drive/MyDrive/DLProject3_grokking/results/phase
+[1/10] frac0.5_weight_decay0.1_seed1
+    t_fit=200 t_grok=18400 test_acc=0.999 (290.3s)
+[2/10] frac0.5_weight_decay1.0_seed0
+    t_fit=200 t_grok=1000 test_acc=1.000 (43.2s)
+[3/10] frac0.5_weight_decay1.0_seed2
+    t_fit=200 t_grok=500 test_acc=1.000 (35.8s)
+[4/10] frac0.5_weight_decay3.0_seed1
+    t_fit=200 t_grok=400 test_acc=1.000 (34.3s)
+[5/10] frac0.7_weight_decay0.0_seed0
+    t_fit=300 t_grok=1400 test_acc=0.994 (78.9s)
+[6/10] frac0.7_weight_decay0.0_seed2
+    t_fit=200 t_grok=None test_acc=0.984 (191.9s)
+[7/10] frac0.7_weight_decay0.1_seed1
+    t_fit=200 t_grok=1200 test_acc=0.999 (66.1s)
+[8/10] frac0.7_weight_decay1.0_seed0
+    t_fit=300 t_grok=400 test_acc=1.000 (47.9s)
+[9/10] frac0.7_weight_decay1.0_seed2
+    t_fit=200 t_grok=500 test_acc=1.000 (47.9s)
+[10/10] frac0.7_weight_decay3.0_seed1
+    t_fit=200 t_grok=300 test_acc=0.991 (45.8s)

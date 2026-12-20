@@ -1,0 +1,26 @@
+12 jobs in shard 0/2, 12 to run -> /content/drive/MyDrive/DLProject3_grokking/results/size
+[1/12] d_model32_n_layers1_seed0
+    t_fit=4400 t_grok=None test_acc=0.008 (258.2s)
+[2/12] d_model32_n_layers1_seed2
+    t_fit=1200 t_grok=2900 test_acc=1.000 (32.2s)
+[3/12] d_model32_n_layers2_seed1
+    t_fit=3900 t_grok=None test_acc=0.007 (477.6s)
+[4/12] d_model64_n_layers1_seed0
+    t_fit=700 t_grok=None test_acc=0.017 (364.0s)
+[5/12] d_model64_n_layers1_seed2
+    t_fit=700 t_grok=None test_acc=0.033 (377.4s)
+[6/12] d_model64_n_layers2_seed1
+    t_fit=300 t_grok=None test_acc=0.092 (752.3s)
+[7/12] d_model128_n_layers1_seed0
+    t_fit=200 t_grok=22100 test_acc=1.000 (433.7s)
+[8/12] d_model128_n_layers1_seed2
+    t_fit=200 t_grok=16000 test_acc=1.000 (326.2s)
+[9/12] d_model128_n_layers2_seed1
+    t_fit=200 t_grok=14200 test_acc=1.000 (581.0s)
+[10/12] d_model256_n_layers1_seed0
+    t_fit=200 t_grok=6000 test_acc=1.000 (374.9s)
+[11/12] d_model256_n_layers1_seed2
+    t_fit=200 t_grok=10700 test_acc=1.000 (594.9s)
+[12/12] d_model256_n_layers2_seed1
+    t_fit=200 t_grok=9000 test_acc=0.999 (1038.8s)
+12 jobs in shard 0/2, 0 to run -> /content/drive/MyDrive/DLProject3_grokking/results/size
