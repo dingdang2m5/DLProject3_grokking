@@ -1,0 +1,25 @@
+12 jobs in shard 0/2, 12 to run -> /content/drive/MyDrive/DLProject3_grokking/results/extension_frac
+[1/12] frac0.2_methodadamw_seed0
+    t_fit=200 t_grok=None test_acc=0.005 (479.3s)
+[2/12] frac0.2_methodadamw_seed2
+    t_fit=200 t_grok=None test_acc=0.009 (478.5s)
+[3/12] frac0.2_methodgrokfast_seed1
+    t_fit=200 t_grok=None test_acc=0.006 (483.4s)
+[4/12] frac0.2_methodnormproj_seed0
+    t_fit=2100 t_grok=None test_acc=0.978 (491.6s)
+[5/12] frac0.2_methodnormproj_seed2
+    t_fit=1600 t_grok=None test_acc=0.912 (493.5s)
+[6/12] frac0.2_methodwdsched_seed1
+    t_fit=200 t_grok=None test_acc=0.007 (496.1s)
+[7/12] frac0.5_methodadamw_seed0
+    t_fit=200 t_grok=1000 test_acc=1.000 (86.6s)
+[8/12] frac0.5_methodadamw_seed2
+    t_fit=200 t_grok=500 test_acc=1.000 (72.1s)
+[9/12] frac0.5_methodgrokfast_seed1
+    t_fit=200 t_grok=600 test_acc=1.000 (75.3s)
+[10/12] frac0.5_methodnormproj_seed0
+    t_fit=300 t_grok=300 test_acc=1.000 (66.7s)
+[11/12] frac0.5_methodnormproj_seed2
+    t_fit=500 t_grok=600 test_acc=0.997 (78.5s)
+[12/12] frac0.5_methodwdsched_seed1
+    t_fit=200 t_grok=1100 test_acc=1.000 (89.5s)

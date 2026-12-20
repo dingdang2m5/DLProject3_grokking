@@ -1,0 +1,21 @@
+8 jobs in shard 0/2, 8 to run -> /content/drive/MyDrive/DLProject3_grokking/results/extension
+[1/8] methodadamw_seed0
+8 jobs in shard 0/2, 8 to run -> /content/drive/MyDrive/DLProject3_grokking/results/extension
+[1/8] methodadamw_seed0
+    t_fit=200 t_grok=19500 test_acc=1.000 (384.3s)
+[2/8] methodadamw_seed2
+    t_fit=200 t_grok=14100 test_acc=1.000 (287.3s)
+[3/8] methodnowd_seed1
+    t_fit=200 t_grok=None test_acc=0.002 (709.5s)
+[4/8] methodgrokfast_seed0
+    t_fit=200 t_grok=16700 test_acc=1.000 (337.5s)
+[5/8] methodgrokfast_seed2
+    t_fit=200 t_grok=10000 test_acc=1.000 (213.0s)
+[6/8] methodnormproj_seed1
+8 jobs in shard 0/2, 3 to run -> /content/drive/MyDrive/DLProject3_grokking/results/extension
+[1/3] methodnormproj_seed1
+    t_fit=None t_grok=None test_acc=0.596 (718.4s)
+[2/3] methodwdsched_seed0
+    t_fit=200 t_grok=7500 test_acc=1.000 (168.2s)
+[3/3] methodwdsched_seed2
+    t_fit=200 t_grok=5600 test_acc=1.000 (134.4s)
