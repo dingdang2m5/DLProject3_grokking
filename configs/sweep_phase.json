@@ -1,0 +1,11 @@
+{
+  "name": "phase",
+  "base_config": "configs/baseline.json",
+  "base": {"stop_after_grok": 2000},
+  "grid": {
+    "frac": [0.2, 0.3, 0.5, 0.7],
+    "weight_decay": [0.0, 0.1, 1.0, 3.0]
+  },
+  "seeds": [0, 1, 2],
+  "out": "results/phase"
+}

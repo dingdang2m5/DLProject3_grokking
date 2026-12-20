@@ -1,0 +1,11 @@
+{
+  "name": "size",
+  "base_config": "configs/baseline.json",
+  "base": {"stop_after_grok": 2000},
+  "grid": {
+    "d_model": [32, 64, 128, 256],
+    "n_layers": [1, 2]
+  },
+  "seeds": [0, 1, 2],
+  "out": "results/size"
+}

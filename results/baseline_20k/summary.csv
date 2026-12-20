@@ -1,0 +1,4 @@
+frac,weight_decay,d_model,n_layers,seed,t_fit,t_grok,t_grok_val,delay,grokked,final_train_acc,final_test_acc,final_weight_norm,wall_time_s
+0.3,1.0,128,1,0,200,16500,16400,16300,True,1.0,1.0,32.62834146006941,735.4
+0.3,1.0,128,1,1,200,,,,False,1.0,0.030063770711421967,52.634055345312085,733.2
+0.3,1.0,128,1,2,200,11400,11400,11200,True,1.0,1.0,30.2739322672683,739.2

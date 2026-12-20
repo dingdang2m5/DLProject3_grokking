@@ -1,0 +1,13 @@
+=== baseline seed=1 ===
+step      0 | train 4.577e+00/0.010 | val 4.576e+00/0.011 | |w| 22.8
+step   2000 | train 3.501e-03/1.000 | val 2.399e+01/0.006 | |w| 46.6
+step   4000 | train 6.143e-04/1.000 | val 2.225e+01/0.006 | |w| 52.3
+step   6000 | train 1.408e-06/1.000 | val 3.393e+01/0.007 | |w| 55.4
+step   8000 | train 6.507e-03/1.000 | val 1.542e+01/0.008 | |w| 48.1
+step  10000 | train 1.169e-05/1.000 | val 2.690e+01/0.010 | |w| 56.8
+step  12000 | train 2.476e-01/0.930 | val 3.392e+01/0.011 | |w| 52.3
+step  14000 | train 6.642e-04/1.000 | val 1.781e+01/0.012 | |w| 54.7
+step  16000 | train 1.026e-06/1.000 | val 2.757e+01/0.012 | |w| 56.3
+step  18000 | train 1.312e-02/1.000 | val 1.077e+01/0.020 | |w| 46.5
+step  20000 | train 1.690e-04/1.000 | val 1.524e+01/0.032 | |w| 52.6
+summary: {"t_fit": 200, "t_grok": null, "t_grok_val": null, "delay": null, "grokked": false, "final_train_acc": 1.0, "final_val_acc": 0.031885817646980286, "final_test_acc": 0.030063770711421967, "final_weight_norm": 52.634055345312085, "steps_run": 20000, "wall_time_s": 733.2, "device": "mps", "n_params": 222848, "n_train": 2823}

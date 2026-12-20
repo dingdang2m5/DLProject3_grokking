@@ -1,0 +1,16 @@
+{
+  "name": "baseline",
+  "p": 97,
+  "op": "add",
+  "frac": 0.3,
+  "d_model": 128,
+  "n_layers": 1,
+  "n_heads": 4,
+  "optimizer": "adamw",
+  "lr": 0.001,
+  "weight_decay": 1.0,
+  "betas": [0.9, 0.98],
+  "warmup_steps": 10,
+  "steps": 40000,
+  "log_every": 100
+}
