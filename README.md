@@ -23,9 +23,11 @@ scripts/
   run.py            run one config for several seeds
   sweep.py          resumable grid sweep, can be split across machines (--shard i/n)
   plot_baseline.py  learning curves (mean ± std over seeds) and the metric table
+  plot_fourier_early.py  early Fourier share vs. t_grok (Spearman correlation)
 configs/            baseline and sweep definitions (JSON)
 results/            saved runs: one JSON per run (config + logs + summary)
 figures/            generated figures
+report/             LaTeX source of the report
 notebooks/
   A_controlled_experiments.ipynb   member A: T4 baseline, Exp. 1 (data x weight decay), Exp. 2 (size), failures
   B_extension.ipynb                member B: interventions, norm ablation, Fourier analysis, failures
@@ -65,6 +67,8 @@ secret `GH_TOKEN`. The two notebooks are independent and can run at the same tim
 | Extension: method comparison | `python scripts/sweep.py configs/sweep_extension.json` | 15 runs |
 | Extension: target-norm ablation | `python scripts/sweep.py configs/sweep_normproj.json` | 12 runs |
 | Extension: train fraction 0.2 / 0.5 | `python scripts/sweep.py configs/sweep_extension_frac.json` | 24 runs |
+| Extension: norm 40 at train fraction 0.2 / 0.5 | `python scripts/sweep.py configs/sweep_norm40_frac.json` | 6 runs (run on M2 Pro) |
+| Fourier share as an early predictor of t_grok | `python scripts/plot_fourier_early.py` | seconds |
 
 A sweep skips runs that already have a result file, so it can be stopped and resumed. To split a sweep
 across two machines, run `--shard 0/2` on one and `--shard 1/2` on the other, then copy the
@@ -141,6 +145,10 @@ run in which seed 1 had not grokked yet.
 in the 20k-step run and at 20,200 in the 40k-step run, with the same config. Spread across seeds therefore
 also includes hardware nondeterminism. Use CUDA with `torch.use_deterministic_algorithms(True)` if exact
 reruns are needed.
+
+## Report
+
+The LaTeX source of the report is in `report/report.tex`; it reads the figures from `figures/`.
 
 ## References
 

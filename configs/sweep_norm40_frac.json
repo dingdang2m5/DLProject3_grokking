@@ -1,0 +1,12 @@
+{
+  "name": "norm40_frac",
+  "base_config": "configs/baseline.json",
+  "base": {"stop_after_grok": 2000, "weight_decay": 0.0,
+           "interventions": [{"name": "fourier_metrics", "log_spectrum": false}, {"name": "norm_projection", "target_norm": 40.0}]},
+  "grid": {
+    "frac": [0.2, 0.5],
+    "method": [{"name": "norm40"}]
+  },
+  "seeds": [0, 1, 2],
+  "out": "results/norm40_frac"
+}

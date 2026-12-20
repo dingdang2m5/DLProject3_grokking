@@ -1,0 +1,5 @@
+2 jobs in shard 1/3, 2 to run -> /Users/dingdang/Documents/1_Study/NYU/Courses/ECE-GY 7123 Deep Learning/Project3/results/norm40_frac
+[1/2] frac0.2_methodnorm40_seed1
+    t_fit=300 t_grok=None test_acc=0.854 (997.6s)
+[2/2] frac0.5_methodnorm40_seed1
+    t_fit=200 t_grok=300 test_acc=1.000 (135.3s)
